@@ -1,0 +1,371 @@
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+
+:root {
+  color-scheme: dark;
+  --gold: #efc780;
+  --rim: #c6985d91;
+  --paper: #fff1d6;
+  font:
+    17px 'EB Garamond',
+    Georgia,
+    serif;
+  color: var(--paper);
+  background: #110d0a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  user-select: none;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+body::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background:
+    linear-gradient(#0d0603b5, transparent 18%, transparent 77%, #090503a6),
+    radial-gradient(ellipse at 50% 46%, transparent 40%, #0e060330 72%, #0a0504a8 110%);
+}
+header,
+nav,
+.hint,
+#reset {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+header {
+  top: 26px;
+  left: 32px;
+  right: 32px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.brand,
+.tools,
+button {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 15px;
+  filter: drop-shadow(0 2px 5px #100700);
+}
+.brand img {
+  width: 47px;
+  transform: rotate(-8deg);
+}
+h1,
+h2,
+.view {
+  margin: 0;
+  font:
+    600 25px 'Cinzel',
+    Georgia,
+    serif;
+  letter-spacing: 0.035em;
+}
+.tools {
+  gap: 10px;
+  pointer-events: auto;
+}
+button,
+nav,
+dialog {
+  border: 1px solid var(--rim);
+  background: #130e0bdd;
+  box-shadow:
+    0 3px 18px #09050245,
+    inset 0 0 13px #d6882912;
+}
+button {
+  font: inherit;
+  color: var(--paper);
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+button:hover,
+button:focus-visible {
+  color: var(--gold);
+  background: #48321ee6;
+  border-color: var(--gold);
+}
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nav {
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 65px;
+  padding: 0 6px;
+  border-radius: 6px;
+  outline: 1px solid #f7c98930;
+  outline-offset: -5px;
+  background: linear-gradient(110deg, #221910ee, #130f0bed 40%, #130f0bf0 65%, #291b11ef);
+}
+nav button,
+#reset,
+#close {
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+  border: 0;
+}
+nav > button {
+  height: 48px;
+  width: 48px;
+  border-radius: 4px;
+}
+nav::before,
+nav::after,
+.hint i {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+nav::before,
+nav::after {
+  position: absolute;
+  left: -4px;
+}
+nav::after {
+  left: auto;
+  right: -4px;
+}
+.view {
+  width: 170px;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 0.07em;
+}
+#dots {
+  display: flex;
+  justify-content: center;
+}
+#dots button {
+  width: 20px;
+  height: 22px;
+  border-radius: 0;
+}
+#dots button::before {
+  content: '';
+  border: 1px solid #caa670;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+}
+#dots button[aria-current='true']::before {
+  background: var(--gold);
+  box-shadow: 0 0 7px #fbad5688;
+}
+#dots button:hover {
+  background: none;
+}
+#dots button:hover::before {
+  border-color: white;
+}
+.hint,
+#reset {
+  bottom: 41px;
+  gap: 11px;
+  text-shadow: 0 1px 5px #000;
+  height: 40px;
+  font-size: 17px;
+  color: #ffefd7;
+}
+.hint {
+  left: 34px;
+  pointer-events: none;
+}
+.hint svg,
+#reset svg {
+  width: 18px;
+  color: var(--gold);
+}
+.hint i {
+  width: 4px;
+  height: 4px;
+}
+#reset {
+  right: 34px;
+  width: auto;
+  border-radius: 3px;
+}
+#reset:hover {
+  background: none;
+  color: var(--gold);
+}
+dialog {
+  max-width: min(430px, 92vw);
+  padding: 32px;
+  background: #19120df7;
+  color: var(--paper);
+  border-radius: 6px;
+  text-align: center;
+}
+dialog::backdrop {
+  background: #09060188;
+  backdrop-filter: blur(6px);
+}
+dialog img,
+#intro img {
+  width: 54px;
+}
+dialog p {
+  line-height: 1.4;
+  color: #ebd9c1;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  text-align: left;
+  font-size: 16px;
+  border-top: 1px solid var(--rim);
+  margin-bottom: 0;
+  padding-top: 16px;
+  gap: 8px 4px;
+}
+dd {
+  margin: 0;
+  text-align: right;
+}
+dt {
+  color: var(--gold);
+}
+#close {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+}
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: #130e0a;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  transition: opacity 0.35s;
+}
+#intro p {
+  margin: 0;
+  max-width: 85vw;
+  text-align: center;
+}
+progress {
+  width: 200px;
+  height: 4px;
+  accent-color: var(--gold);
+}
+.ready #intro {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0s 0.35s;
+}
+.clean header,
+.clean nav,
+.clean .hint,
+.clean #reset,
+.clean::after {
+  display: none;
+}
+@media (max-width: 900px) {
+  .hint {
+    display: none;
+  }
+}
+@media (max-width: 660px), (max-height: 500px) {
+  header {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  h1 {
+    font-size: clamp(13px, 4vw, 20px);
+    letter-spacing: 0;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand img {
+    width: 32px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .tools button {
+    width: 34px;
+    height: 34px;
+  }
+  .tools svg {
+    width: 17px;
+  }
+  nav {
+    bottom: 16px;
+    height: 55px;
+  }
+  .view {
+    width: 136px;
+    font-size: 14px;
+  }
+  nav > button {
+    width: 37px;
+    height: 40px;
+  }
+  #reset {
+    right: 12px;
+    bottom: 23px;
+    width: 34px;
+    font-size: 0;
+    gap: 0;
+  }
+  #reset svg {
+    width: 22px;
+  }
+  dialog {
+    padding: 25px 15px;
+  }
+}
+@media (max-width: 370px) {
+  .brand img {
+    display: none;
+  }
+}

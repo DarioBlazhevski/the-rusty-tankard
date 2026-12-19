@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#110d0a" />
+    <title>The Rusty Tankard</title>
+    <link rel="icon" href="/src/tankard.svg" />
+  </head>
+  <body>
+    <canvas id="room" aria-label="Interactive medieval tavern"></canvas>
+    <header>
+      <div class="brand">
+        <img src="/src/tankard.svg" alt="" />
+        <h1>The Rusty Tankard</h1>
+      </div>
+      <div class="tools">
+        <button id="about" aria-label="Scene information" title="Scene information (I)">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M10 11h2v6m-2 0h4m-2-10v.6" />
+          </svg>
+        </button>
+        <button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg>
+        </button>
+      </div>
+    </header>
+    <aside class="hint">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7" />
+        <path d="M12 6v4" />
+      </svg>
+      <span>Drag to orbit</span><i></i><span>Scroll to zoom</span>
+    </aside>
+    <nav aria-label="Camera views">
+      <button id="prev" title="Previous view (←)" aria-label="Previous view">
+        <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <div class="view">
+        <span id="viewName" aria-live="polite">Great Hall</span>
+        <div id="dots"></div>
+      </div>
+      <button id="next" title="Next view (→)" aria-label="Next view">
+        <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+      </button>
+    </nav>
+    <button id="reset" title="Reset view (R)" aria-label="Reset view">
+      <svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6" /></svg>Reset view
+    </button>
+    <dialog>
+      <button id="close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+      </button>
+      <img src="/src/tankard.svg" alt="" />
+      <h2>The Rusty Tankard</h2>
+      <p>
+        Four carved chairs surround a candlelit table. Look above the mantel for a pair of crossed swords, or
+        turn toward the windows to find the innkeeper’s counter.
+      </p>
+      <p>
+        The furniture, utensils and props come from Poly Haven. The full list of artists and models is in
+        <strong>SOURCES.md</strong>.
+      </p>
+      <dl>
+        <dt>Drag · Pinch or scroll</dt>
+        <dd>Orbit · Zoom</dd>
+        <dt>← / → &nbsp; or &nbsp; 1 – 4</dt>
+        <dd>Switch views</dd>
+        <dt>R &nbsp; / &nbsp; H</dt>
+        <dd>Reset view · Hide controls</dd>
+        <dt>F</dt>
+        <dd>Fullscreen</dd>
+      </dl>
+    </dialog>
+    <section id="intro">
+      <img src="/src/tankard.svg" alt="" />
+      <h2>The Rusty Tankard</h2>
+      <progress></progress>
+      <p role="status">Loading the tavern…</p>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
